@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload profile image</title>
+    <style>
+        *{
+            margin: 0%;
+            padding: 0%;
+        }
+        .container{
+            height:250px;
+            width:250px;
+            box-shadow:0px 0px 10px rgb(73, 65, 65);
+            background-color: rgb(228, 245, 234);
+            border-radius: 10px;
+            display:grid;
+            justify-self:center;
+            align-self: center;
+            justify-items: center;
+            justify-items: center;
+            margin-top:10%;
+        }
+        img{
+            width: 100px;
+            height: 100px;
+            display: block;
+            border-radius:100px;
+            box-shadow: 0px 0px 10px black;
+        }
+        label{
+            height:30px;
+            background-color: red;
+            color: white;
+            border-radius: 10px;
+            padding: 5px;
+            padding-top:10px;
+        }
+        #file-input{
+            display:none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>profile picture</h1> <br> 
+        <img id="imageLoad" src="blank image.webp" alt=""> <br> <br>
+        <label for="file-input">Upload Picture</label> <br>
+        <input id="file-input" type="file" accept="image/*" >
+    </div>
+    <script>
+        var inputfile = document.getElementById('file-input');
+        var imageload = document.getElementById('imageLoad');
+
+        inputfile.onchange = function(event){
+            imageload.src = URL.createObjectURL(inputfile.files[0])
+        }
+    </script>
+</body>
+</html>
